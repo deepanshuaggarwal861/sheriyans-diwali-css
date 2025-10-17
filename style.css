@@ -1,0 +1,154 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(17, 17, 17, 0);
+  font-family: Arial, sans-serif;
+  position: relative;
+}
+
+.image-card {
+  position: relative;
+  width: 560px;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.5s ease;
+}
+.image-card:hover {
+  box-shadow: 4px 4px 10px goldenrod;
+  background-image: url("https://media.istockphoto.com/id/2178393402/photo/young-family-celebrating-diwali-festival-at-home.webp?a=1&b=1&s=612x612&w=0&k=20&c=xOaVztnpwoe44weWTBsNoBLnibc7Fe3L-YFram55ll8=");
+  background-size: cover;
+  background-position: center;
+}
+.image-card:hover img {
+  opacity: 0;
+  transform: scale(1.1) rotateY(5deg) rotateX(3deg);
+  filter: brightness(0.8);
+}
+.image-card:hover .overlay {
+  opacity: 1;
+  justify-content: center;
+  align-items: center;
+}
+.image-card:hover ~ .side-div.left {
+  left: 10px;
+  opacity: 1;
+}
+.image-card:hover ~ .side-div.right {
+  right: 20px;
+  opacity: 1;
+}
+.image-card img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  transition: transform 0.5s;
+}
+.image-card .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.image-card .overlay .icon {
+  font-size: 24px;
+  color: #fff;
+  margin-right: 10px;
+}
+.image-card .overlay .side-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px 25px;
+  border-radius: 10px;
+  max-width: 300px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+.image-card .overlay .side-info .gif-text {
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-align: center;
+  color: transparent;
+  background-image: url("https://i.pinimg.com/originals/66/a6/83/66a683ae01d581f3c5247d0327fd23eb.gif");
+  background-size: cover;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.1px white;
+  animation: exciting 1.2s ease-in-out infinite alternate;
+  letter-spacing: 2px;
+}
+
+.side-div {
+  position: absolute;
+  top: 50px;
+  width: 100px;
+  height: 100px;
+  opacity: 0;
+  transition: all 0.8s ease;
+}
+.side-div.left {
+  left: -120px;
+  background-image: url("https://plus.unsplash.com/premium_photo-1667354154565-36a17a39a61c?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8ZGl3YWklMjBnaWZ0JTIwdGFwJTIwdG8lMjB1bnJhfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=900");
+  background-size: cover;
+  background-position: center;
+}
+.side-div.right {
+  right: -110px;
+  background-image: url("https://images.unsplash.com/photo-1672853827236-e2ccf90761a1?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZGl3YWklMjBnaWZ0JTIwdGFwJTIwdG8lMjB1bnJhfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=900");
+  background-size: cover;
+  background-position: center;
+}
+
+@keyframes exciting {
+  0% {
+    transform: scale(1) rotate(-2deg);
+  }
+  50% {
+    transform: scale(1.2) rotate(5deg);
+  }
+  100% {
+    transform: scale(1.1) rotate(-3deg);
+  }
+}
+.body-wrap {
+  position: fixed;
+  top: 0;
+  left: -20px;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  background-image: url("./10.png");
+  background-size: 150px 150px;
+  background-repeat: repeat;
+  background-position: left;
+  opacity: 0;
+  transition: opacity 0.5s ease-in;
+  background-color: transparent;
+}
+
+.image-card:hover ~ .body-wrap {
+  opacity: 1;
+}/*# sourceMappingURL=style.css.map */
